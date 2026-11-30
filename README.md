@@ -719,3 +719,7 @@ Maintenance note: document the safe trading pause used during exchange maintenan
 ### Pagination under rate limits
 
 When a paginated snapshot is interrupted by `429` or another documented rate-limit response, honor a reviewed `Retry-After` policy and resume the same request and cursor chain. Do not restart and merge pages ambiguously, advance the cursor before a page is accepted, or allow trading decisions from a snapshot known to be incomplete.
+
+### Ambiguous JSON member handling
+
+Reject API payloads that contain duplicate JSON object members or numeric spellings the validated schema cannot represent unambiguously. Signature verification, logging, paper-mode replay, and live parsing must operate on the same accepted bytes and values; never resolve duplicates by first-wins or last-wins behavior before making a trading decision.
