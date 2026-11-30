@@ -723,3 +723,7 @@ When a paginated snapshot is interrupted by `429` or another documented rate-lim
 ### Ambiguous JSON member handling
 
 Reject API payloads that contain duplicate JSON object members or numeric spellings the validated schema cannot represent unambiguously. Signature verification, logging, paper-mode replay, and live parsing must operate on the same accepted bytes and values; never resolve duplicates by first-wins or last-wins behavior before making a trading decision.
+
+### Bybit response-envelope validation
+
+Treat HTTP success as transport success only: validate the documented `retCode`, `retMsg`, server time, `retExtInfo`, and expected `result` shape before accepting a response. Unknown nonzero codes, contradictory envelope fields, or missing required result data must fail closed without updating position state or retrying an order ambiguously.
