@@ -735,3 +735,7 @@ Validate `reduceOnly` and `closeOnTrigger` against the current position side, si
 ### Trigger-price source validation
 
 Validate `triggerBy` and every take-profit, stop-loss, or conditional-order price against the intended `MarkPrice`, `IndexPrice`, or `LastPrice` contract. Do not silently substitute a default source, mix sources between paper and live modes, or activate an order when the exchange echoes a different trigger basis; halt on ambiguity.
+
+### Slippage-tolerance validation
+
+Validate `slippageToleranceType` and `slippageTolerance` together against the order type, symbol precision, exchange bounds, and reviewed strategy configuration. Never reinterpret tick-size tolerance as a percentage, silently clamp an invalid value, or let paper and live modes use different semantics; reject an echoed mismatch before updating order state.
