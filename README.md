@@ -739,3 +739,7 @@ Validate `triggerBy` and every take-profit, stop-loss, or conditional-order pric
 ### Slippage-tolerance validation
 
 Validate `slippageToleranceType` and `slippageTolerance` together against the order type, symbol precision, exchange bounds, and reviewed strategy configuration. Never reinterpret tick-size tolerance as a percentage, silently clamp an invalid value, or let paper and live modes use different semantics; reject an echoed mismatch before updating order state.
+
+### TP/SL mode validation
+
+Validate `tpslMode` as `Full` or `Partial` together with position size, order type, trigger prices, and any quantity fields before submission. Never convert between modes implicitly, attach a partial quantity to a full-position close, or let an amend create unprotected exposure; confirm the echoed mode before updating local state.
