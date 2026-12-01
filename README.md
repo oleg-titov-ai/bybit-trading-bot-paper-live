@@ -743,3 +743,7 @@ Validate `slippageToleranceType` and `slippageTolerance` together against the or
 ### TP/SL mode validation
 
 Validate `tpslMode` as `Full` or `Partial` together with position size, order type, trigger prices, and any quantity fields before submission. Never convert between modes implicitly, attach a partial quantity to a full-position close, or let an amend create unprotected exposure; confirm the echoed mode before updating local state.
+
+### Position-index validation
+
+Validate `positionIdx` against the account's one-way or hedge mode and the intended long or short side before placing, amending, or closing an order. Never default an absent or unknown index, reuse one from another symbol, or let paper and live modes map it differently; confirm the echoed index before changing local exposure.
