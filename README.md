@@ -727,3 +727,7 @@ Reject API payloads that contain duplicate JSON object members or numeric spelli
 ### Bybit response-envelope validation
 
 Treat HTTP success as transport success only: validate the documented `retCode`, `retMsg`, server time, `retExtInfo`, and expected `result` shape before accepting a response. Unknown nonzero codes, contradictory envelope fields, or missing required result data must fail closed without updating position state or retrying an order ambiguously.
+
+### Position-closing flag validation
+
+Validate `reduceOnly` and `closeOnTrigger` against the current position side, size, account mode, and endpoint contract before submitting or amending an order. A closing order must never increase exposure, silently flip direction, or lose its protective intent during retry; ambiguous or exchange-normalized flags should halt the action for review.
