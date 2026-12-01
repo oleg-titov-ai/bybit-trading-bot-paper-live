@@ -731,3 +731,7 @@ Treat HTTP success as transport success only: validate the documented `retCode`,
 ### Position-closing flag validation
 
 Validate `reduceOnly` and `closeOnTrigger` against the current position side, size, account mode, and endpoint contract before submitting or amending an order. A closing order must never increase exposure, silently flip direction, or lose its protective intent during retry; ambiguous or exchange-normalized flags should halt the action for review.
+
+### Trigger-price source validation
+
+Validate `triggerBy` and every take-profit, stop-loss, or conditional-order price against the intended `MarkPrice`, `IndexPrice`, or `LastPrice` contract. Do not silently substitute a default source, mix sources between paper and live modes, or activate an order when the exchange echoes a different trigger basis; halt on ambiguity.
