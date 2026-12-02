@@ -755,3 +755,7 @@ Validate `marketUnit` for market orders against the product category, side, and 
 ### Self-match prevention validation
 
 Validate `smpType` and any associated group or order identifiers against the account configuration and reviewed strategy before submission. Never silently disable self-match prevention, reuse another account's scope, or let paper and live modes simulate different outcomes; confirm the exchange echo before recording the order as accepted.
+
+### Option implied-volatility validation
+
+For option orders, validate `orderIv` against instrument type, side, precision, bounds, and the reviewed pricing intent, and define whether it is mutually exclusive with an explicit price. Never infer implied volatility from an unrelated field, silently clamp it, or let paper and live modes use different conversions; confirm the exchange echo.
