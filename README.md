@@ -747,3 +747,7 @@ Validate `tpslMode` as `Full` or `Partial` together with position size, order ty
 ### Position-index validation
 
 Validate `positionIdx` against the account's one-way or hedge mode and the intended long or short side before placing, amending, or closing an order. Never default an absent or unknown index, reuse one from another symbol, or let paper and live modes map it differently; confirm the echoed index before changing local exposure.
+
+### Market-unit validation
+
+Validate `marketUnit` for market orders against the product category, side, and reviewed strategy intent so base-coin and quote-coin quantities cannot be confused. Never infer the unit from magnitude, reuse it across symbols, or let paper and live modes differ; confirm the exchange echo before updating balances or exposure.
