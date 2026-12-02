@@ -763,3 +763,7 @@ For option orders, validate `orderIv` against instrument type, side, precision, 
 ## Maintenance check — BBO order parameters
 
 Validate `bboSideType` and `bboLevel` against instrument class, order type, side, account mode, and the reviewed strategy intent. Never silently convert between explicit-price and BBO pricing, clamp an unsupported level, or let paper and live modes resolve BBO inputs differently; record and compare the exchange-echoed parameters before accepting the order state.
+
+## Maintenance check — conditional-order direction
+
+For conditional orders, validate `triggerDirection` against the current reference price, selected trigger source, side, and reviewed strategy intent before submission. Reject contradictory or missing direction instead of guessing, apply the same comparison rules in paper and live modes, and confirm the exchange-echoed direction and trigger price before accepting the order state.
