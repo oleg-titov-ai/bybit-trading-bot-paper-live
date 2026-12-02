@@ -751,3 +751,7 @@ Validate `positionIdx` against the account's one-way or hedge mode and the inten
 ### Market-unit validation
 
 Validate `marketUnit` for market orders against the product category, side, and reviewed strategy intent so base-coin and quote-coin quantities cannot be confused. Never infer the unit from magnitude, reuse it across symbols, or let paper and live modes differ; confirm the exchange echo before updating balances or exposure.
+
+### Self-match prevention validation
+
+Validate `smpType` and any associated group or order identifiers against the account configuration and reviewed strategy before submission. Never silently disable self-match prevention, reuse another account's scope, or let paper and live modes simulate different outcomes; confirm the exchange echo before recording the order as accepted.
