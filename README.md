@@ -759,3 +759,7 @@ Validate `smpType` and any associated group or order identifiers against the acc
 ### Option implied-volatility validation
 
 For option orders, validate `orderIv` against instrument type, side, precision, bounds, and the reviewed pricing intent, and define whether it is mutually exclusive with an explicit price. Never infer implied volatility from an unrelated field, silently clamp it, or let paper and live modes use different conversions; confirm the exchange echo.
+
+## Maintenance check — BBO order parameters
+
+Validate `bboSideType` and `bboLevel` against instrument class, order type, side, account mode, and the reviewed strategy intent. Never silently convert between explicit-price and BBO pricing, clamp an unsupported level, or let paper and live modes resolve BBO inputs differently; record and compare the exchange-echoed parameters before accepting the order state.
