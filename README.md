@@ -771,3 +771,7 @@ For conditional orders, validate `triggerDirection` against the current referenc
 ## Maintenance check — spot-margin leverage flag
 
 Validate `isLeverage` against account mode, instrument category, borrowing availability, side, and the reviewed strategy before submitting a spot order. Never enable borrowing by inference, silently downgrade a leveraged request to cash trading, or let paper and live modes interpret the flag differently; confirm the exchange-echoed mode and reject an ambiguous response.
+
+## Maintenance check — order-filter routing
+
+Validate `orderFilter` against instrument category, account mode, order intent, and the reviewed API operation before submission or cancellation. Reject unknown or contradictory filter values instead of widening the request, use the same routing rules in paper and live modes, and confirm the exchange response refers to the intended active, conditional, take-profit, or stop-loss order class.
