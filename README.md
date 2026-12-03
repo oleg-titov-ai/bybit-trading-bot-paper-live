@@ -779,3 +779,7 @@ Validate `orderFilter` against instrument category, account mode, order intent, 
 ## Maintenance check — closed-PnL reconciliation
 
 Reconcile closed-PnL records using stable execution and order references, instrument, side, quantity, fees, funding, settlement currency, and exchange timestamps before accepting a realized result. Keep partial closes and corrections distinct, never derive live PnL from paper fills or double-count paginated rows, and exclude account, order, execution, and wallet identifiers from routine diagnostics.
+
+## Maintenance check — RPI order eligibility
+
+Validate an RPI order or time-in-force value against instrument support, account eligibility, side, price, quantity, and the reviewed execution intent before submission. Never silently replace RPI with `PostOnly`, `GTC`, or another policy, and never emulate unavailable RPI behavior differently in paper mode; confirm the exchange-echoed time-in-force and order status before accepting state.
