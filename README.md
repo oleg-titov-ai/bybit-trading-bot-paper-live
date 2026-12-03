@@ -775,3 +775,7 @@ Validate `isLeverage` against account mode, instrument category, borrowing avail
 ## Maintenance check — order-filter routing
 
 Validate `orderFilter` against instrument category, account mode, order intent, and the reviewed API operation before submission or cancellation. Reject unknown or contradictory filter values instead of widening the request, use the same routing rules in paper and live modes, and confirm the exchange response refers to the intended active, conditional, take-profit, or stop-loss order class.
+
+## Maintenance check — closed-PnL reconciliation
+
+Reconcile closed-PnL records using stable execution and order references, instrument, side, quantity, fees, funding, settlement currency, and exchange timestamps before accepting a realized result. Keep partial closes and corrections distinct, never derive live PnL from paper fills or double-count paginated rows, and exclude account, order, execution, and wallet identifiers from routine diagnostics.
