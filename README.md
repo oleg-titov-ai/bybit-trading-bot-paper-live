@@ -767,3 +767,7 @@ Validate `bboSideType` and `bboLevel` against instrument class, order type, side
 ## Maintenance check — conditional-order direction
 
 For conditional orders, validate `triggerDirection` against the current reference price, selected trigger source, side, and reviewed strategy intent before submission. Reject contradictory or missing direction instead of guessing, apply the same comparison rules in paper and live modes, and confirm the exchange-echoed direction and trigger price before accepting the order state.
+
+## Maintenance check — spot-margin leverage flag
+
+Validate `isLeverage` against account mode, instrument category, borrowing availability, side, and the reviewed strategy before submitting a spot order. Never enable borrowing by inference, silently downgrade a leveraged request to cash trading, or let paper and live modes interpret the flag differently; confirm the exchange-echoed mode and reject an ambiguous response.
