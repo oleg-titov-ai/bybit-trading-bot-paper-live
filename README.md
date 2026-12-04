@@ -799,3 +799,7 @@ Reconcile exchange `leavesQty` with original quantity, cumulative execution quan
 ## Maintenance check — average-price reconciliation
 
 Reconcile exchange `avgPrice` with cumulative executed quantity, individual fills, fees, precision rules, settlement currency, and terminal status before accepting an order snapshot. Distinguish an unavailable average from numeric zero, reject impossible values or changes unsupported by new executions, use identical weighted-decimal arithmetic in paper and live modes, and exclude order, execution, account, and wallet identifiers from routine diagnostics.
+
+## Maintenance check — cumulative execution quantity
+
+Reconcile exchange `cumExecQty` with original quantity, individual fills, amendments, cancellations, `leavesQty`, precision rules, and terminal status before accepting an order snapshot. Reject decreases, values above the amended quantity, or changes unsupported by new executions, use identical exact-decimal arithmetic in paper and live modes, and exclude order, execution, account, and wallet identifiers from routine diagnostics.
