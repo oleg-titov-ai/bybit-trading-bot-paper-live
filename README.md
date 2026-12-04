@@ -787,3 +787,7 @@ Validate an RPI order or time-in-force value against instrument support, account
 ## Maintenance check — cancellation and rejection reasons
 
 Normalize exchange `cancelType`, `rejectReason`, and related terminal-status fields into reviewed, lossless categories while preserving the original non-sensitive code for audit. Do not treat unknown codes as user cancellation, retry rejected orders automatically, or let paper and live modes map the same code differently; reconcile the final status with executions, remaining quantity, and exchange timestamps.
+
+## Maintenance check — fee-currency reconciliation
+
+Reconcile execution and closed-PnL fee amounts with the exchange-provided fee currency, instrument settlement rules, account mode, and timestamp before aggregating results. Never assume every fee is denominated in quote currency, mix rebates with charges, or convert paper and live fees with different rates; preserve exact decimal values and exclude wallet, account, order, and execution identifiers from routine diagnostics.
