@@ -795,3 +795,7 @@ Reconcile execution and closed-PnL fee amounts with the exchange-provided fee cu
 ## Maintenance check — remaining-quantity reconciliation
 
 Reconcile exchange `leavesQty` with original quantity, cumulative execution quantity, amendments, cancellations, precision rules, and terminal status before accepting an order snapshot. Reject negative, increasing-without-amendment, or otherwise contradictory values, keep partial fills distinct from open quantity, use identical decimal arithmetic in paper and live modes, and exclude order, execution, account, and wallet identifiers from routine diagnostics.
+
+## Maintenance check — average-price reconciliation
+
+Reconcile exchange `avgPrice` with cumulative executed quantity, individual fills, fees, precision rules, settlement currency, and terminal status before accepting an order snapshot. Distinguish an unavailable average from numeric zero, reject impossible values or changes unsupported by new executions, use identical weighted-decimal arithmetic in paper and live modes, and exclude order, execution, account, and wallet identifiers from routine diagnostics.
