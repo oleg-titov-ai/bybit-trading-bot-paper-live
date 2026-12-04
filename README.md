@@ -783,3 +783,7 @@ Reconcile closed-PnL records using stable execution and order references, instru
 ## Maintenance check — RPI order eligibility
 
 Validate an RPI order or time-in-force value against instrument support, account eligibility, side, price, quantity, and the reviewed execution intent before submission. Never silently replace RPI with `PostOnly`, `GTC`, or another policy, and never emulate unavailable RPI behavior differently in paper mode; confirm the exchange-echoed time-in-force and order status before accepting state.
+
+## Maintenance check — cancellation and rejection reasons
+
+Normalize exchange `cancelType`, `rejectReason`, and related terminal-status fields into reviewed, lossless categories while preserving the original non-sensitive code for audit. Do not treat unknown codes as user cancellation, retry rejected orders automatically, or let paper and live modes map the same code differently; reconcile the final status with executions, remaining quantity, and exchange timestamps.
