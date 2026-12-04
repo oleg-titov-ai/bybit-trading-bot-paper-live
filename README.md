@@ -791,3 +791,7 @@ Normalize exchange `cancelType`, `rejectReason`, and related terminal-status fie
 ## Maintenance check — fee-currency reconciliation
 
 Reconcile execution and closed-PnL fee amounts with the exchange-provided fee currency, instrument settlement rules, account mode, and timestamp before aggregating results. Never assume every fee is denominated in quote currency, mix rebates with charges, or convert paper and live fees with different rates; preserve exact decimal values and exclude wallet, account, order, and execution identifiers from routine diagnostics.
+
+## Maintenance check — remaining-quantity reconciliation
+
+Reconcile exchange `leavesQty` with original quantity, cumulative execution quantity, amendments, cancellations, precision rules, and terminal status before accepting an order snapshot. Reject negative, increasing-without-amendment, or otherwise contradictory values, keep partial fills distinct from open quantity, use identical decimal arithmetic in paper and live modes, and exclude order, execution, account, and wallet identifiers from routine diagnostics.
