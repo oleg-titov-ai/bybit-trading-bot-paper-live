@@ -819,3 +819,7 @@ For live execution streams, persist Bybit's `seq` value with the symbol and dete
 ## Execution PnL reconciliation
 
 For closing fills, persist Bybit's `execPnl` value alongside quantity, price, fee, symbol, and position side, then reconcile it with the position ledger before publishing performance. Treat missing or inconsistent values as a reconciliation condition rather than silently deriving an authoritative result from mark price. Paper mode should calculate the same field deterministically so live and simulated reports remain comparable.
+
+## Closed-size reconciliation
+
+When importing Bybit closed-PnL records, persist `closedSize` with symbol, side, entry price, exit price, fees, and the exchange record timestamp. Reconcile the value against execution quantities before marking a position cycle complete, and flag partial or overlapping records instead of silently combining them. Paper mode should produce the same closed-size accounting from its deterministic fill ledger.
