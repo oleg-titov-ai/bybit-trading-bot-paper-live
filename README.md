@@ -815,3 +815,7 @@ For live execution reconciliation, persist the exchange-reported `isMaker` value
 ## Execution sequence checks
 
 For live execution streams, persist Bybit's `seq` value with the symbol and detect duplicates, regressions, and gaps before updating position or PnL state. A suspected gap should trigger a bounded REST reconciliation rather than an inferred fill, and replayed events must remain idempotent. Paper mode should exercise the same ordering and gap-recovery rules with synthetic sequences.
+
+## Execution PnL reconciliation
+
+For closing fills, persist Bybit's `execPnl` value alongside quantity, price, fee, symbol, and position side, then reconcile it with the position ledger before publishing performance. Treat missing or inconsistent values as a reconciliation condition rather than silently deriving an authoritative result from mark price. Paper mode should calculate the same field deterministically so live and simulated reports remain comparable.
