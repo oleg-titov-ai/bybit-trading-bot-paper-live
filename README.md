@@ -811,3 +811,7 @@ Normalize exchange `execType` values into reviewed fill, funding, settlement, de
 ## Maker/taker reconciliation
 
 For live execution reconciliation, persist the exchange-reported `isMaker` value with each fill and compare it with the applied fee rate and fee currency. Do not infer liquidity role from order type, time in force, or submission intent alone. Paper mode should model the same maker/taker distinction so fee calculations and performance reports remain comparable with live mode.
+
+## Execution sequence checks
+
+For live execution streams, persist Bybit's `seq` value with the symbol and detect duplicates, regressions, and gaps before updating position or PnL state. A suspected gap should trigger a bounded REST reconciliation rather than an inferred fill, and replayed events must remain idempotent. Paper mode should exercise the same ordering and gap-recovery rules with synthetic sequences.
