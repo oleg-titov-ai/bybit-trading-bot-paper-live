@@ -807,3 +807,7 @@ Reconcile exchange `cumExecQty` with original quantity, individual fills, amendm
 ## Maintenance check — execution-type reconciliation
 
 Normalize exchange `execType` values into reviewed fill, funding, settlement, delivery, liquidation, and other supported categories before they affect position or PnL state. Reject unknown values from automatic retry or trading decisions, reconcile each type with quantity, price, fee, order status, and timestamp, use identical mappings in paper and live modes, and exclude order, execution, account, and wallet identifiers from routine diagnostics.
+
+## Maker/taker reconciliation
+
+For live execution reconciliation, persist the exchange-reported `isMaker` value with each fill and compare it with the applied fee rate and fee currency. Do not infer liquidity role from order type, time in force, or submission intent alone. Paper mode should model the same maker/taker distinction so fee calculations and performance reports remain comparable with live mode.
