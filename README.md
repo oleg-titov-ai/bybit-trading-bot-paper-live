@@ -803,3 +803,7 @@ Reconcile exchange `avgPrice` with cumulative executed quantity, individual fill
 ## Maintenance check — cumulative execution quantity
 
 Reconcile exchange `cumExecQty` with original quantity, individual fills, amendments, cancellations, `leavesQty`, precision rules, and terminal status before accepting an order snapshot. Reject decreases, values above the amended quantity, or changes unsupported by new executions, use identical exact-decimal arithmetic in paper and live modes, and exclude order, execution, account, and wallet identifiers from routine diagnostics.
+
+## Maintenance check — execution-type reconciliation
+
+Normalize exchange `execType` values into reviewed fill, funding, settlement, delivery, liquidation, and other supported categories before they affect position or PnL state. Reject unknown values from automatic retry or trading decisions, reconcile each type with quantity, price, fee, order status, and timestamp, use identical mappings in paper and live modes, and exclude order, execution, account, and wallet identifiers from routine diagnostics.
