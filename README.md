@@ -827,3 +827,7 @@ When importing Bybit closed-PnL records, persist `closedSize` with symbol, side,
 ## Order creation-type handling
 
 Persist Bybit's `createType` value when it is present so liquidation, closing, and system-generated orders can be distinguished from ordinary user submissions during reconciliation. Treat unknown or newly introduced values as unclassified instead of mapping them to a familiar reason, and never infer strategy intent from this field alone. Paper mode should use a small documented equivalent set for comparable audit reports.
+
+## Stop-order-type handling
+
+Persist Bybit's `stopOrderType` value when it is present and reconcile it with trigger direction, trigger price, order status, and the resulting fills. Treat unknown or newly introduced values as unclassified instead of guessing whether an event represents a stop loss, take profit, or liquidation. Paper mode should use the same documented categories so protective-order reports remain comparable.
