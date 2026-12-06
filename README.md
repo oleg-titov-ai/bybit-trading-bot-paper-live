@@ -835,3 +835,7 @@ Persist Bybit's `stopOrderType` value when it is present and reconcile it with t
 ## Exchange update-timestamp handling
 
 Persist Bybit's `updatedTime` with each order snapshot, but do not use it as the sole ordering or deduplication key. Reconcile equal or regressing timestamps with order ID, execution sequence, status progression, and the authoritative REST snapshot before changing position state. Paper mode should include deterministic timestamps while preserving the same rule that event identity and sequence outrank wall-clock order.
+
+## Order-status transition validation
+
+Model Bybit order statuses as explicit transitions and reject regressions from terminal states unless an authoritative reconciliation proves the earlier snapshot incomplete. Combine order ID, execution sequence, cumulative quantity, and REST state before accepting late or duplicate updates, rather than relying on arrival time alone. Paper mode should exercise the same partial-fill, cancel, reject, and fill transition rules.
