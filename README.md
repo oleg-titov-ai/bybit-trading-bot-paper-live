@@ -831,3 +831,7 @@ Persist Bybit's `createType` value when it is present so liquidation, closing, a
 ## Stop-order-type handling
 
 Persist Bybit's `stopOrderType` value when it is present and reconcile it with trigger direction, trigger price, order status, and the resulting fills. Treat unknown or newly introduced values as unclassified instead of guessing whether an event represents a stop loss, take profit, or liquidation. Paper mode should use the same documented categories so protective-order reports remain comparable.
+
+## Exchange update-timestamp handling
+
+Persist Bybit's `updatedTime` with each order snapshot, but do not use it as the sole ordering or deduplication key. Reconcile equal or regressing timestamps with order ID, execution sequence, status progression, and the authoritative REST snapshot before changing position state. Paper mode should include deterministic timestamps while preserving the same rule that event identity and sequence outrank wall-clock order.
