@@ -839,3 +839,7 @@ Persist Bybit's `updatedTime` with each order snapshot, but do not use it as the
 ## Order-status transition validation
 
 Model Bybit order statuses as explicit transitions and reject regressions from terminal states unless an authoritative reconciliation proves the earlier snapshot incomplete. Combine order ID, execution sequence, cumulative quantity, and REST state before accepting late or duplicate updates, rather than relying on arrival time alone. Paper mode should exercise the same partial-fill, cancel, reject, and fill transition rules.
+
+## Cumulative execution-value reconciliation
+
+Persist Bybit's `cumExecValue` with cumulative quantity, average price, fee totals, symbol, and order ID whenever the field is available. Recompute the expected value from individual fills using instrument precision and flag material differences instead of silently overwriting the fill ledger. Paper mode should derive the same cumulative value deterministically so cost, fee, and PnL reports remain comparable.
