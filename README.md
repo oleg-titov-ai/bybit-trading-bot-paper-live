@@ -823,3 +823,7 @@ For closing fills, persist Bybit's `execPnl` value alongside quantity, price, fe
 ## Closed-size reconciliation
 
 When importing Bybit closed-PnL records, persist `closedSize` with symbol, side, entry price, exit price, fees, and the exchange record timestamp. Reconcile the value against execution quantities before marking a position cycle complete, and flag partial or overlapping records instead of silently combining them. Paper mode should produce the same closed-size accounting from its deterministic fill ledger.
+
+## Order creation-type handling
+
+Persist Bybit's `createType` value when it is present so liquidation, closing, and system-generated orders can be distinguished from ordinary user submissions during reconciliation. Treat unknown or newly introduced values as unclassified instead of mapping them to a familiar reason, and never infer strategy intent from this field alone. Paper mode should use a small documented equivalent set for comparable audit reports.
