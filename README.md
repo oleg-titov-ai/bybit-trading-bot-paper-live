@@ -859,3 +859,7 @@ When Bybit provides `feeCurrency`, persist it alongside the fee amount and execu
 ## Execution fee-rate audit
 
 When Bybit provides `feeRate`, persist the original decimal value with the execution identifier, fee amount, fee currency, account mode, and source timestamp. Do not recompute historical fees from the current rate schedule or infer a missing rate from the charged amount without marking the result as derived. Paper mode should snapshot its configured rate deterministically so discrepancies between expected and reported fees remain reviewable.
+
+## Block-trade identifier audit
+
+When Bybit provides `blockTradeId`, preserve it as immutable execution provenance and reconcile all linked fills without treating the identifier as an order ID or exposing it in routine notifications. Validate that associated symbol, side, quantity, account mode, and timestamps are internally consistent, while keeping an explicit unavailable state for ordinary executions. Paper mode should omit the field unless a deterministic block-trade scenario is being tested.
