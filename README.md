@@ -847,3 +847,7 @@ Persist Bybit's `cumExecValue` with cumulative quantity, average price, fee tota
 ## Cumulative execution-fee reconciliation
 
 Treat Bybit's `cumExecFee` as a summary field rather than the authoritative fee ledger, especially where the API marks it unavailable or deprecated. Reconcile it against per-execution fees, fee currency, cumulative quantity, and instrument precision, and flag material differences without rewriting historical fills. Paper mode should aggregate fees from deterministic executions using the same rounding policy.
+
+## Order-creation price snapshot
+
+Persist Bybit's `lastPriceOnCreated` when it is available as audit context for the order-creation moment, but never treat it as an execution, mark, or trigger price. Reconcile it with order type, trigger source, timestamps, and actual fills, and preserve an explicit unavailable state for products or API responses that omit it. Paper mode should record a deterministic equivalent snapshot for comparable diagnostics.
