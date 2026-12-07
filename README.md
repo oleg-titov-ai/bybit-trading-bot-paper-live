@@ -843,3 +843,7 @@ Model Bybit order statuses as explicit transitions and reject regressions from t
 ## Cumulative execution-value reconciliation
 
 Persist Bybit's `cumExecValue` with cumulative quantity, average price, fee totals, symbol, and order ID whenever the field is available. Recompute the expected value from individual fills using instrument precision and flag material differences instead of silently overwriting the fill ledger. Paper mode should derive the same cumulative value deterministically so cost, fee, and PnL reports remain comparable.
+
+## Cumulative execution-fee reconciliation
+
+Treat Bybit's `cumExecFee` as a summary field rather than the authoritative fee ledger, especially where the API marks it unavailable or deprecated. Reconcile it against per-execution fees, fee currency, cumulative quantity, and instrument precision, and flag material differences without rewriting historical fills. Paper mode should aggregate fees from deterministic executions using the same rounding policy.
