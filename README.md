@@ -855,3 +855,7 @@ Persist Bybit's `lastPriceOnCreated` when it is available as audit context for t
 ## Execution fee-currency audit
 
 When Bybit provides `feeCurrency`, persist it alongside the fee amount and execution identifier instead of assuming the settlement or quote asset. Reconcile fee totals by currency before conversion, preserve an explicit unknown state when the field is absent, and record the rate source and timestamp for any reporting conversion. Paper mode should emit deterministic fee-currency data so paper/live comparisons remain reviewable.
+
+## Execution fee-rate audit
+
+When Bybit provides `feeRate`, persist the original decimal value with the execution identifier, fee amount, fee currency, account mode, and source timestamp. Do not recompute historical fees from the current rate schedule or infer a missing rate from the charged amount without marking the result as derived. Paper mode should snapshot its configured rate deterministically so discrepancies between expected and reported fees remain reviewable.
