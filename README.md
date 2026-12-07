@@ -851,3 +851,7 @@ Treat Bybit's `cumExecFee` as a summary field rather than the authoritative fee 
 ## Order-creation price snapshot
 
 Persist Bybit's `lastPriceOnCreated` when it is available as audit context for the order-creation moment, but never treat it as an execution, mark, or trigger price. Reconcile it with order type, trigger source, timestamps, and actual fills, and preserve an explicit unavailable state for products or API responses that omit it. Paper mode should record a deterministic equivalent snapshot for comparable diagnostics.
+
+## Execution fee-currency audit
+
+When Bybit provides `feeCurrency`, persist it alongside the fee amount and execution identifier instead of assuming the settlement or quote asset. Reconcile fee totals by currency before conversion, preserve an explicit unknown state when the field is absent, and record the rate source and timestamp for any reporting conversion. Paper mode should emit deterministic fee-currency data so paper/live comparisons remain reviewable.
