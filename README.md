@@ -875,3 +875,7 @@ When Bybit provides `closedPnl`, persist the original decimal value with symbol,
 ## Trade-mode audit
 
 When Bybit provides `tradeMode`, preserve the raw value with account mode, symbol, position index, leverage, margin balances, and exchange timestamp. Map it to cross or isolated behavior only through the documented account context, and do not infer missing mode from leverage or liquidation price. Paper mode should snapshot its configured margin mode deterministically so paper/live risk comparisons remain reviewable.
+
+## Position-index audit
+
+When Bybit provides `positionIdx`, persist it with symbol, side, account mode, trade mode, order identifier, execution identifier, and exchange timestamp. Validate the value against the configured one-way or hedge-mode context before applying a fill, and never infer a missing index solely from side. Paper mode should assign position indexes deterministically so routing and PnL comparisons remain reviewable.
