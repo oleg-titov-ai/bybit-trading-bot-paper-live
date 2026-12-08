@@ -871,3 +871,7 @@ When Bybit provides `execTime`, persist the original exchange timestamp with the
 ## Closed-PnL reconciliation
 
 When Bybit provides `closedPnl`, persist the original decimal value with symbol, side, closed quantity, execution group, fee components, account mode, and exchange timestamp. Reconcile it against realized fills and fees without substituting current mark price or unrealized PnL, and preserve an explicit unavailable state when the field is absent. Paper mode should calculate the same components deterministically and label any exchange-specific differences.
+
+## Trade-mode audit
+
+When Bybit provides `tradeMode`, preserve the raw value with account mode, symbol, position index, leverage, margin balances, and exchange timestamp. Map it to cross or isolated behavior only through the documented account context, and do not infer missing mode from leverage or liquidation price. Paper mode should snapshot its configured margin mode deterministically so paper/live risk comparisons remain reviewable.
