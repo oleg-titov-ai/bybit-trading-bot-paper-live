@@ -863,3 +863,7 @@ When Bybit provides `feeRate`, persist the original decimal value with the execu
 ## Block-trade identifier audit
 
 When Bybit provides `blockTradeId`, preserve it as immutable execution provenance and reconcile all linked fills without treating the identifier as an order ID or exposing it in routine notifications. Validate that associated symbol, side, quantity, account mode, and timestamps are internally consistent, while keeping an explicit unavailable state for ordinary executions. Paper mode should omit the field unless a deterministic block-trade scenario is being tested.
+
+## Execution-time audit
+
+When Bybit provides `execTime`, persist the original exchange timestamp with the execution identifier and separately record local receipt and processing times. Use the exchange value for deterministic fill ordering only after validating format and plausible bounds; do not overwrite it with local clock time or infer it from order updates. Paper mode should emit deterministic execution times so latency and ordering comparisons remain reviewable.
