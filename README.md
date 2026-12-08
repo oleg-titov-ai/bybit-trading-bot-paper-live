@@ -867,3 +867,7 @@ When Bybit provides `blockTradeId`, preserve it as immutable execution provenanc
 ## Execution-time audit
 
 When Bybit provides `execTime`, persist the original exchange timestamp with the execution identifier and separately record local receipt and processing times. Use the exchange value for deterministic fill ordering only after validating format and plausible bounds; do not overwrite it with local clock time or infer it from order updates. Paper mode should emit deterministic execution times so latency and ordering comparisons remain reviewable.
+
+## Closed-PnL reconciliation
+
+When Bybit provides `closedPnl`, persist the original decimal value with symbol, side, closed quantity, execution group, fee components, account mode, and exchange timestamp. Reconcile it against realized fills and fees without substituting current mark price or unrealized PnL, and preserve an explicit unavailable state when the field is absent. Paper mode should calculate the same components deterministically and label any exchange-specific differences.
