@@ -879,3 +879,7 @@ When Bybit provides `tradeMode`, preserve the raw value with account mode, symbo
 ## Position-index audit
 
 When Bybit provides `positionIdx`, persist it with symbol, side, account mode, trade mode, order identifier, execution identifier, and exchange timestamp. Validate the value against the configured one-way or hedge-mode context before applying a fill, and never infer a missing index solely from side. Paper mode should assign position indexes deterministically so routing and PnL comparisons remain reviewable.
+
+## Execution-fee audit
+
+When Bybit provides `execFee`, preserve the original decimal amount with execution ID, fee currency, fee rate, liquidity role, account mode, and exchange timestamp. Reconcile totals by currency without replacing exchange-reported fees with a current schedule or silently converting them, and keep an explicit unavailable state when omitted. Paper mode should calculate the same fields deterministically and label modeled fees clearly.
