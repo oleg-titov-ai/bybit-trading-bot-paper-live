@@ -887,3 +887,7 @@ When Bybit provides `execFee`, preserve the original decimal amount with executi
 ## Order-placement source audit
 
 When Bybit provides `placeType`, preserve the raw value with API version, order ID, order-link ID, account mode, symbol, strategy context, and exchange timestamp. Map it to a human-readable placement source only through the documented response schema, and retain an explicit unknown state rather than guessing from order type or client labels. Paper mode should emit a deterministic source category for comparable diagnostics.
+
+## Remaining-value audit
+
+When Bybit provides `leavesValue`, persist the original decimal value with order ID, symbol, side, order quantity, cumulative execution value, status, account mode, and exchange timestamp. Reconcile it monotonically across updates without recomputing from current market prices, and keep an explicit unavailable state for responses that omit it. Paper mode should derive the same field deterministically from its simulated fills.
