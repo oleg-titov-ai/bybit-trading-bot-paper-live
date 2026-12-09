@@ -891,3 +891,7 @@ When Bybit provides `placeType`, preserve the raw value with API version, order 
 ## Remaining-value audit
 
 When Bybit provides `leavesValue`, persist the original decimal value with order ID, symbol, side, order quantity, cumulative execution value, status, account mode, and exchange timestamp. Reconcile it monotonically across updates without recomputing from current market prices, and keep an explicit unavailable state for responses that omit it. Paper mode should derive the same field deterministically from its simulated fills.
+
+## Average-price audit
+
+When Bybit provides `avgPrice`, preserve the original decimal value with order ID, symbol, side, cumulative executed quantity and value, account mode, and exchange timestamp. Reconcile it from fills using instrument precision without substituting current mark or last price, and preserve an explicit unavailable state before execution. Paper mode should calculate the same field deterministically from simulated fills and documented rounding rules.
