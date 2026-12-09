@@ -883,3 +883,7 @@ When Bybit provides `positionIdx`, persist it with symbol, side, account mode, t
 ## Execution-fee audit
 
 When Bybit provides `execFee`, preserve the original decimal amount with execution ID, fee currency, fee rate, liquidity role, account mode, and exchange timestamp. Reconcile totals by currency without replacing exchange-reported fees with a current schedule or silently converting them, and keep an explicit unavailable state when omitted. Paper mode should calculate the same fields deterministically and label modeled fees clearly.
+
+## Order-placement source audit
+
+When Bybit provides `placeType`, preserve the raw value with API version, order ID, order-link ID, account mode, symbol, strategy context, and exchange timestamp. Map it to a human-readable placement source only through the documented response schema, and retain an explicit unknown state rather than guessing from order type or client labels. Paper mode should emit a deterministic source category for comparable diagnostics.
