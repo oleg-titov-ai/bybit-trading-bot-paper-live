@@ -895,3 +895,7 @@ When Bybit provides `leavesValue`, persist the original decimal value with order
 ## Average-price audit
 
 When Bybit provides `avgPrice`, preserve the original decimal value with order ID, symbol, side, cumulative executed quantity and value, account mode, and exchange timestamp. Reconcile it from fills using instrument precision without substituting current mark or last price, and preserve an explicit unavailable state before execution. Paper mode should calculate the same field deterministically from simulated fills and documented rounding rules.
+
+## Cumulative-fee audit
+
+When Bybit provides `cumExecFee`, preserve the original decimal amount with order ID, symbol, cumulative executed quantity and value, fee currency, account mode, and exchange timestamp. Reconcile it monotonically against individual execution fees without applying the current fee schedule or silently converting currencies, and keep an explicit unavailable state when omitted. Paper mode should aggregate modeled fees deterministically.
