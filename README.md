@@ -907,3 +907,7 @@ When Bybit accepts or reports slippage-tolerance settings, preserve the raw valu
 ## Annualized basis-rate audit
 
 When Bybit supplies `basisRateYear`, preserve the raw value together with symbol, contract type, exchange timestamp, and API version before any display conversion. Do not synthesize a missing annualized rate from unrelated prices or silently substitute zero, and label stale or unavailable values explicitly. Paper mode may calculate a comparison value only when the formula, inputs, and precision are recorded separately from exchange-provided data.
+
+## Delivery-price audit
+
+When Bybit supplies `deliveryPrice`, preserve the raw value with symbol, contract type, settlement timestamp, source endpoint, and API version before any display conversion. Do not substitute mark, index, or last-traded price when the field is absent, and label provisional, stale, and unavailable values explicitly. Paper mode may calculate a comparison only when its formula and inputs are recorded separately from exchange-provided settlement data.
