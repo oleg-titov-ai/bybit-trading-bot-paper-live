@@ -915,3 +915,7 @@ When Bybit supplies `deliveryPrice`, preserve the raw value with symbol, contrac
 ## Predicted delivery-price audit
 
 When Bybit supplies `predictedDeliveryPrice`, preserve the raw value with symbol, contract type, exchange timestamp, source endpoint, and API version before any display conversion. Do not substitute mark, index, last-traded, or final delivery price when the field is absent, and label estimates, stale values, and settled values distinctly. Paper mode may calculate a comparison only when its formula and inputs are recorded separately from exchange-provided data.
+
+## Insurance-fund audit
+
+When displaying Bybit insurance-fund data, preserve the raw value with asset, market category, exchange timestamp, source endpoint, and API version before normalization. Do not treat a missing snapshot as zero, merge assets or contract categories, or use fund size as an execution guarantee or trading signal without an explicitly reviewed rule. Paper mode should label any historical or simulated value separately from exchange-provided data.
