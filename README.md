@@ -899,3 +899,7 @@ When Bybit provides `avgPrice`, preserve the original decimal value with order I
 ## Cumulative-fee audit
 
 When Bybit provides `cumExecFee`, preserve the original decimal amount with order ID, symbol, cumulative executed quantity and value, fee currency, account mode, and exchange timestamp. Reconcile it monotonically against individual execution fees without applying the current fee schedule or silently converting currencies, and keep an explicit unavailable state when omitted. Paper mode should aggregate modeled fees deterministically.
+
+## Slippage-tolerance audit
+
+When Bybit accepts or reports slippage-tolerance settings, preserve the raw value, tolerance type, order type, market unit, symbol, account mode, request timestamp, and acknowledged order ID. Validate precision and bounds against the instrument snapshot used for submission, and never reconstruct missing settings from resulting fills. Paper mode should apply an equivalent deterministic limit and label modeled behavior clearly.
