@@ -903,3 +903,7 @@ When Bybit provides `cumExecFee`, preserve the original decimal amount with orde
 ## Slippage-tolerance audit
 
 When Bybit accepts or reports slippage-tolerance settings, preserve the raw value, tolerance type, order type, market unit, symbol, account mode, request timestamp, and acknowledged order ID. Validate precision and bounds against the instrument snapshot used for submission, and never reconstruct missing settings from resulting fills. Paper mode should apply an equivalent deterministic limit and label modeled behavior clearly.
+
+## Annualized basis-rate audit
+
+When Bybit supplies `basisRateYear`, preserve the raw value together with symbol, contract type, exchange timestamp, and API version before any display conversion. Do not synthesize a missing annualized rate from unrelated prices or silently substitute zero, and label stale or unavailable values explicitly. Paper mode may calculate a comparison value only when the formula, inputs, and precision are recorded separately from exchange-provided data.
