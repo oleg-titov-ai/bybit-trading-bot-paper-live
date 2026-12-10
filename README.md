@@ -911,3 +911,7 @@ When Bybit supplies `basisRateYear`, preserve the raw value together with symbol
 ## Delivery-price audit
 
 When Bybit supplies `deliveryPrice`, preserve the raw value with symbol, contract type, settlement timestamp, source endpoint, and API version before any display conversion. Do not substitute mark, index, or last-traded price when the field is absent, and label provisional, stale, and unavailable values explicitly. Paper mode may calculate a comparison only when its formula and inputs are recorded separately from exchange-provided settlement data.
+
+## Predicted delivery-price audit
+
+When Bybit supplies `predictedDeliveryPrice`, preserve the raw value with symbol, contract type, exchange timestamp, source endpoint, and API version before any display conversion. Do not substitute mark, index, last-traded, or final delivery price when the field is absent, and label estimates, stale values, and settled values distinctly. Paper mode may calculate a comparison only when its formula and inputs are recorded separately from exchange-provided data.
