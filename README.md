@@ -923,3 +923,7 @@ When displaying Bybit insurance-fund data, preserve the raw value with asset, ma
 ## Funding-rate bounds audit
 
 When Bybit supplies upper and lower funding-rate bounds, preserve the raw values with symbol, market category, exchange timestamp, source endpoint, and API version before normalization. Validate that the bounds are ordered and applicable to the instrument, do not substitute missing limits with zero or historical values, and label unavailable metadata explicitly. Paper mode should apply the same reviewed bounds and record any simulation-only override separately from exchange-provided data.
+
+## Pre-listing status audit
+
+When Bybit marks an instrument as pre-listing, preserve the raw status with symbol, market category, phase metadata, exchange timestamp, source endpoint, and API version. Block ordinary live-order assumptions until the current phase and supported actions are confirmed, and never substitute missing phase data with a tradable state. Paper mode should model each reviewed phase explicitly and record simulation-only overrides separately from exchange-provided metadata.
