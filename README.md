@@ -927,3 +927,7 @@ When Bybit supplies upper and lower funding-rate bounds, preserve the raw values
 ## Pre-listing status audit
 
 When Bybit marks an instrument as pre-listing, preserve the raw status with symbol, market category, phase metadata, exchange timestamp, source endpoint, and API version. Block ordinary live-order assumptions until the current phase and supported actions are confirmed, and never substitute missing phase data with a tradable state. Paper mode should model each reviewed phase explicitly and record simulation-only overrides separately from exchange-provided metadata.
+
+## Auction-phase audit
+
+When Bybit supplies a current auction phase, preserve the raw value with symbol, market category, phase timestamps, exchange timestamp, source endpoint, and API version. Validate supported order behavior for that phase before submission, block ordinary continuous-trading assumptions when metadata is missing, and never infer tradability from price movement alone. Paper mode should model each reviewed phase explicitly and record simulation-only transitions separately from exchange-provided data.
