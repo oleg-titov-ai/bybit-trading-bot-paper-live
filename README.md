@@ -919,3 +919,7 @@ When Bybit supplies `predictedDeliveryPrice`, preserve the raw value with symbol
 ## Insurance-fund audit
 
 When displaying Bybit insurance-fund data, preserve the raw value with asset, market category, exchange timestamp, source endpoint, and API version before normalization. Do not treat a missing snapshot as zero, merge assets or contract categories, or use fund size as an execution guarantee or trading signal without an explicitly reviewed rule. Paper mode should label any historical or simulated value separately from exchange-provided data.
+
+## Funding-rate bounds audit
+
+When Bybit supplies upper and lower funding-rate bounds, preserve the raw values with symbol, market category, exchange timestamp, source endpoint, and API version before normalization. Validate that the bounds are ordered and applicable to the instrument, do not substitute missing limits with zero or historical values, and label unavailable metadata explicitly. Paper mode should apply the same reviewed bounds and record any simulation-only override separately from exchange-provided data.
