@@ -6,10 +6,9 @@ Use this checklist to configure the bot safely.
 
 ## 1. Local Environment
 
-- [ ] Create a local `.env` file from `.env.example`.
+- [ ] Create a local `.env` from `.env.example` if one does not already exist; do not overwrite an existing local configuration.
 - [ ] Keep `.env` outside GitHub.
-- [ ] Set `TRADING_MODE=paper` first.
-- [ ] Use `BYBIT_TESTNET=true` during testing.
+- [ ] For the initial paper test, confirm `TRADING_MODE=paper` in the effective configuration and use `BYBIT_TESTNET=true` during testing. These are the example-file defaults, not proof that the running process selected them.
 - [ ] Confirm the host clock is synchronized before connecting to the exchange.
 - [ ] Verify exchange timestamp errors are handled without retrying orders blindly.
 - [ ] Print and review the selected trading mode and environment at startup without exposing credentials.
