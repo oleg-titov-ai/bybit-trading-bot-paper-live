@@ -137,6 +137,8 @@ bybit-trading-bot-paper-live/
 6. Test risk limits.
 7. Use live trading only after full local testing.
 
+Follow the [setup checklist](docs/setup-checklist.md) for paper-mode configuration and preflight checks. The checklist is a verification plan, not confirmation that live trading is safe.
+
 ---
 
 ## 🔐 Security Notes
