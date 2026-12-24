@@ -1,20 +1,24 @@
 # Sample Output
 
-Example terminal output from paper trading mode.
+Illustrative offline paper-mode output based on the checked-in [`multi_paper_bot_ws.py`](../src/multi_paper_bot_ws.py) and example symbol configuration. To reproduce locally from the repository root without appending to the tracked demo CSV, use a temporary directory:
+
+```bash
+demo_dir=$(mktemp -d)
+TRADE_LOG_PATH="$demo_dir/paper.csv" SYMBOL_CONFIG_PATH=config/symbol_config.example.json python3 src/multi_paper_bot_ws.py
+```
+
+Selected expected lines (the actual run also prints a trade dictionary after each accepted signal; the temporary path and timestamps vary):
 
 ```text
 [INFO] Starting Bybit Trading Bot
 [INFO] Mode: paper
-[INFO] Testnet: true
-[INFO] Loaded symbols: BTCUSDT, ETHUSDT
-[INFO] WebSocket connected
-[INFO] BTCUSDT signal: Buy confidence=0.74 reason=demo_signal
-[INFO] Risk check passed: BTCUSDT order_size=10 USDT
-[INFO] Paper order created: BTCUSDT Buy qty=0.000238 entry=42000.00
-[INFO] Paper position closed: BTCUSDT pnl=0.06 USDT reason=take_profit
-[INFO] Trade saved to data/paper_trades_demo.csv
+[INFO] Trade log: <temporary-directory>/paper.csv
+[INFO] BTCUSDT signal=Buy confidence=0.75 risk=Risk check passed
+[INFO] ETHUSDT signal=Buy confidence=0.75 risk=Risk check passed
 ```
+
+The example configuration enables BTCUSDT and ETHUSDT, and disables SOLUSDT. The runner uses synthetic prices and does not connect to a WebSocket or Bybit account. Inspect the temporary CSV before removing it locally.
 
 No real balances, real API keys, real order IDs, or real account IDs are shown here.
 
-The values above are static demo data and are not intended to reproduce live market conditions.
+This is a source-derived example, not a recorded execution or trading-performance result.
