@@ -1,6 +1,6 @@
 # ✅ Setup Checklist
 
-Use this checklist to configure the bot safely.
+Use this checklist alongside the [README](../README.md). The checked-in demo uses fixed synthetic prices and does not connect to Bybit or submit orders. Items involving exchange credentials, network connections, persistence beyond the demo log, or actual orders are future acceptance criteria, not instructions to enable live trading.
 
 ---
 
@@ -50,12 +50,17 @@ Use this checklist to configure the bot safely.
 
 ## 4. Paper Trading Test
 
-- [ ] Run paper bot.
-- [ ] Confirm WebSocket connection.
+Current offline demo checks (no exchange credentials required):
+
+- [ ] Run paper bot with synthetic prices.
 - [ ] Confirm signal generation.
 - [ ] Confirm risk checks.
 - [ ] Confirm demo trade logging.
 - [ ] Review `data/paper_trades_demo.csv`.
+
+Future integration checks (leave untested until implemented):
+
+- [ ] Confirm WebSocket connection.
 - [ ] Restart the bot and verify that duplicate demo orders are not created.
 - [ ] Stop the bot gracefully and confirm the final state is written before exit.
 - [ ] Confirm a second startup reads the previous shutdown state without corruption.
@@ -71,7 +76,9 @@ Use this checklist to configure the bot safely.
 
 ---
 
-## 5. Live Mode Safety
+## 5. Live Mode Safety (Future Work)
+
+The current live entry point validates configuration only; it cannot perform any of the order-execution checks below.
 
 - [ ] Test on Bybit testnet first.
 - [ ] Use tiny order size.
