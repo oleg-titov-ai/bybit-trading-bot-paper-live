@@ -1,6 +1,6 @@
 # 📈 Bybit Trading Bot — Paper & Live Mode
 
-Python trading bot for Bybit with paper trading, WebSocket market data, configurable symbols, risk controls, trade logging, and optional live trading mode.
+Python trading automation reference project for Bybit. The repository implements an offline paper-trading skeleton with synthetic prices, configurable symbols, demo risk checks, and CSV logs; the live-mode entry point only validates local configuration and does not submit orders.
 
 > ⚠️ This repository is for educational and portfolio purposes. It is not financial advice and does not guarantee profit.
 
@@ -8,7 +8,7 @@ Python trading bot for Bybit with paper trading, WebSocket market data, configur
 
 **Bybit Trading Bot — Paper & Live Mode** is a Python-based trading automation project.
 
-The bot is designed to process market data from Bybit, run a configurable trading strategy, manage risk limits, log trades, and support both safe paper trading and optional live trading.
+The intended design processes exchange market data, evaluates strategies and risk limits, and logs trades. The checked-in demo uses fixed prices; WebSocket integration and real execution are future work.
 
 The main focus of this repository is **architecture, risk management, configuration handling, and safe trading automation practices**.
 
@@ -18,7 +18,7 @@ The main focus of this repository is **architecture, risk management, configurat
 
 **Bybit Trading Bot — Paper & Live Mode** — это Python-проект торгового бота для Bybit.
 
-Бот получает рыночные данные, применяет настраиваемую торговую стратегию, контролирует риски, пишет сделки в лог и поддерживает безопасный paper trading, а также опциональный live-режим.
+Текущая демо-версия использует синтетические цены, проверяет ограничения риска и сохраняет моделируемые сделки в CSV. Подключение WebSocket и исполнение реальных ордеров остаются задачами дальнейшей разработки.
 
 Основной фокус проекта — **архитектура, риск-менеджмент, конфигурация и безопасная автоматизация торговли**.
 
@@ -48,9 +48,9 @@ More details: [`docs/demo-screenshots.md`](docs/demo-screenshots.md)
 
 ## ✨ Features
 
-- Paper trading mode
-- Optional live trading mode
-- Bybit WebSocket market data
+- Offline paper-trading demo
+- Live-mode configuration guard (no real orders)
+- Planned Bybit WebSocket market data integration
 - Multi-symbol configuration
 - Risk management layer
 - Trade logging
@@ -61,6 +61,8 @@ More details: [`docs/demo-screenshots.md`](docs/demo-screenshots.md)
 ---
 
 ## 🧩 Architecture
+
+Intended integration architecture:
 
 ```text
 Bybit WebSocket Market Data
@@ -130,12 +132,12 @@ bybit-trading-bot-paper-live/
 ## ⚙️ Setup Outline
 
 1. Create a local `.env` file from `.env.example`.
-2. Configure Bybit API keys locally only.
+2. Keep any credentials local; the offline paper demo does not need Bybit API keys.
 3. Configure symbols in `config/symbol_config.example.json`.
 4. Start with paper trading mode.
 5. Review trade logs.
 6. Test risk limits.
-7. Use live trading only after full local testing.
+7. Do not expect real order execution from this demo; the live adapter is not implemented.
 
 Follow the [setup checklist](docs/setup-checklist.md) for paper-mode configuration and preflight checks. The checklist is a verification plan, not confirmation that live trading is safe.
 
@@ -173,10 +175,10 @@ See: [`docs/risk-disclaimer.md`](docs/risk-disclaimer.md)
 ## 📌 Project Tagline
 
 **English:**  
-Python Bybit trading bot with paper trading, WebSocket market data, risk controls and optional live mode.
+Python Bybit trading reference project with offline paper simulation, demo risk controls and a live-mode configuration guard.
 
 **Russian:**  
-Python-бот для торговли на Bybit с paper trading, WebSocket-данными, риск-контролем и опциональным live-режимом.
+Python-проект для Bybit с офлайн-моделированием сделок, демо-контролем рисков и проверкой настроек live-режима.
 
 ## Maintenance checklist
 
