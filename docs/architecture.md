@@ -60,7 +60,7 @@ The strategy layer should not place orders directly. It only returns a structure
 
 ### Risk Manager
 
-Checks whether a signal is allowed.
+Checks whether a signal is allowed. The risk manager keeps daily P&L and position state in memory. The paper runner records simulated closes directly; it does not restore risk state from CSV or reconcile exchange positions after a restart.
 
 Example checks:
 
@@ -77,7 +77,7 @@ Example checks:
 
 Executes approved signals.
 
-In paper mode, it simulates an order.
+In the current paper skeleton, each allowed signal is simulated as an immediate entry and exit, with an illustrative 0.1% favorable price move. There is no order book, fee, slippage, or fill model; the CSV P&L is an example of logging, not backtest or trading performance.
 
 A future live executor would require a separately implemented and tested exchange adapter. The current live skeleton does not submit orders.
 
