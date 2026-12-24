@@ -1,6 +1,6 @@
 # 🧩 Architecture
 
-The bot is structured around a clear separation of market data, strategy, risk management, execution, and logging.
+The intended architecture separates market data, strategy, risk management, execution, and logging. The checked-in implementation is a demo skeleton: [`multi_paper_bot_ws.py`](../src/multi_paper_bot_ws.py) uses synthetic prices rather than a live WebSocket, and [`multi_live_bot_ws.py`](../src/multi_live_bot_ws.py) checks local confirmation flags but contains no exchange order-execution code.
 
 ---
 
@@ -28,7 +28,7 @@ Trade Logger
 
 ### Market Data Handler
 
-Receives live market updates from Bybit WebSocket streams.
+In a future exchange-connected implementation, this component would receive live market updates from Bybit WebSocket streams.
 
 Typical data:
 
@@ -79,7 +79,7 @@ Executes approved signals.
 
 In paper mode, it simulates an order.
 
-In live mode, it can send an order to Bybit using locally configured API credentials.
+A future live executor would require a separately implemented and tested exchange adapter. The current live skeleton does not submit orders.
 
 ---
 
