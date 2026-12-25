@@ -2,43 +2,44 @@
 
 ## Resumen
 
-**Bybit Trading Bot — Paper & Live Mode** es un proyecto en Python para automatizar estrategias de trading con datos de mercado en tiempo real.
+**Bybit Trading Bot — Paper & Live Mode** es un proyecto de referencia en Python. La versión actual simula operaciones con precios sintéticos sin conexión a Bybit; la integración con datos en tiempo real y ejecución de órdenes queda pendiente.
 
 El objetivo principal no es prometer beneficios, sino demostrar una arquitectura segura con separación entre estrategia, control de riesgo, ejecución y registro de operaciones.
 
 ## Funciones principales
 
-- modo paper trading;
-- modo live opcional;
-- datos de mercado por WebSocket;
+- simulación paper sin conexión;
 - configuración para varios símbolos;
-- capa de gestión de riesgo;
-- registro de operaciones;
-- alertas de monitorización;
-- secretos almacenados mediante variables de entorno.
+- gestión de riesgo en memoria;
+- registro de operaciones en CSV y salida de terminal;
+- comprobación de configuración del modo live, sin envío de órdenes.
+
+El consumo de WebSocket y las alertas externas son integraciones previstas.
 
 ## Flujo
 
 ```text
-Datos de Bybit
+Precios sintéticos
       ↓
-Estrategia
+Estrategia de demostración
       ↓
 Gestor de riesgo
       ↓
-Ejecutor paper o live
+Simulación de entrada y salida
       ↓
-Registro y alertas
+Registro CSV
 ```
 
 ## Seguridad
 
 - paper trading por defecto;
-- claves API solo en `.env` local;
+- no se necesitan claves API para la simulación sin conexión;
 - límites de posición;
 - control de pérdidas;
 - lista permitida de símbolos;
-- revisión manual antes de activar live mode.
+- las verificaciones de seguridad de una futura ejecución real aún están pendientes.
+
+Consulta el [ejemplo de salida](../examples/sample_output.md). El resultado de la simulación no demuestra rentabilidad.
 
 ## Aviso
 
