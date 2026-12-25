@@ -41,6 +41,8 @@ A trading bot can:
 
 ## Recommended Safety Rules
 
+The checked-in [paper example](../examples/sample_output.md) uses synthetic prices and a fixed favorable exit-price calculation; the CSV omits exchange fills, fees, slippage, and liquidation. The live entry point is only a configuration guard. The following items are future safety acceptance criteria for an actual exchange adapter, not proof that the current demo supports or is ready for live trading.
+
 Start with:
 
 1. Paper trading only.
