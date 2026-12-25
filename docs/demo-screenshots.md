@@ -1,16 +1,24 @@
 # 🖼️ Demo Screenshots
 
-This file is a placeholder for future demo screenshots.
+This guide covers existing portfolio images and proposed offline captures. The following files are linked by the [README](../README.md):
 
-Recommended screenshots:
+```text
+docs/screenshots/01-bybit-result-card.png
+docs/screenshots/02-live-order-alert.png
+docs/screenshots/03-bot-monitoring-alerts.png
+docs/screenshots/04-live-terminal-dashboard.png
+```
+
+Their presence is not evidence that the checked-in demo executes live orders or that the images have passed a privacy review. Use the [offline sample output](../examples/sample_output.md) for a reproducible current-revision demonstration.
+
+Recommended future captures:
 
 1. Paper bot terminal start
 2. Paper trade created
 3. Demo CSV trade log
 4. Symbol configuration
 5. Risk manager code
-6. Live mode blocked by safety flags
-7. Bybit testnet / demo environment with sensitive values hidden
+6. Live mode blocked by safety flags (no real orders; testnet integration is future work)
 
 ---
 
@@ -31,7 +39,6 @@ docs/screenshots/03-paper-trades-csv.png
 docs/screenshots/04-symbol-config.png
 docs/screenshots/05-risk-manager.png
 docs/screenshots/06-live-mode-safety-block.png
-docs/screenshots/07-bybit-testnet-demo.png
 ```
 
 ---
