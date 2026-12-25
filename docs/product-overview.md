@@ -11,20 +11,20 @@ The system is structured around separate layers for market data, strategy logic,
 ### 1. Paper Trading
 
 ```text
-Bybit market data
+Fixed synthetic prices
         ↓
-strategy signal
+demo strategy signal
         ↓
-risk validation
+in-memory risk validation
         ↓
-simulated order
+simulated entry and exit
         ↓
-trade log and monitoring alert
+CSV trade log and terminal output
 ```
 
-Paper mode allows strategy behavior and risk limits to be tested without sending real orders.
+The current paper skeleton illustrates strategy and risk-control flow without connecting to an exchange. Its fixed favorable exit-price calculation is not a backtest or performance result.
 
-### 2. Optional Live Trading
+### 2. Planned Live Trading
 
 ```text
 validated strategy signal
@@ -38,20 +38,20 @@ exchange response
 logging and alerting
 ```
 
-Live mode should only be enabled after local testing, configuration review, and verification of all safety limits.
+This is a future architecture. The checked-in live entry point validates local settings but has no order execution adapter; enabling its flags does not place orders.
 
 ## Core Modules
 
-- WebSocket market data consumer;
+Current demo modules:
+
 - multi-symbol configuration;
-- strategy engine;
-- risk manager;
-- paper executor;
-- optional live executor;
-- CSV trade logging;
-- terminal monitoring;
-- Telegram-style alert flow;
-- environment-based secret management.
+- deterministic demo strategy;
+- in-memory risk manager;
+- offline paper simulation;
+- CSV trade logging and terminal output;
+- live-mode configuration guard.
+
+Planned integrations: WebSocket market data, exchange order execution, persistent risk state, and Telegram alerts.
 
 ## Risk Controls
 
@@ -71,7 +71,7 @@ Recommended controls include:
 The repository demonstrates:
 
 - Python project architecture;
-- asynchronous market-data handling;
+- synthetic market-data processing;
 - configuration-driven automation;
 - separation of strategy and execution;
 - risk-aware system design;
