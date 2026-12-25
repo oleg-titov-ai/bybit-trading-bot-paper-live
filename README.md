@@ -131,9 +131,9 @@ bybit-trading-bot-paper-live/
 
 ## ⚙️ Setup Outline
 
-1. Create a local `.env` file from `.env.example`.
-2. Keep any credentials local; the offline paper demo does not need Bybit API keys.
-3. Configure symbols in `config/symbol_config.example.json`.
+1. Use `.env.example` as a reference for runtime options. The current configuration loader reads process environment variables; it does not automatically load a local `.env` file.
+2. Keep any credentials local; the offline paper demo does not need Bybit API keys. Set `TRADING_MODE=paper` and, to preserve the checked-in sample log, set `TRADE_LOG_PATH` to an isolated local output path before running.
+3. Review the demo symbols in `config/symbol_config.example.json` or set `SYMBOL_CONFIG_PATH` to a separate local JSON configuration.
 4. Start with paper trading mode.
 5. Review trade logs.
 6. Test risk limits.
