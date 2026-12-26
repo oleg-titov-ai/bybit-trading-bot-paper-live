@@ -47,8 +47,10 @@ Safe to publish:
 - fake trade examples;
 - example symbol config;
 - risk management documentation;
-- screenshots with balances hidden;
-- screenshots from testnet or demo mode.
+- screenshots of synthetic demo output after checking all visible account identifiers;
+- testnet screenshots only after separately reviewing account labels, identifiers, private session details, and balances.
+
+The paper runner appends to `data/paper_trades_demo.csv` by default. For local checks, select a fresh `TRADE_LOG_PATH` outside the repository as shown in the [sample output](../examples/sample_output.md). The ignore rules cover specific private filenames, not every possible CSV or configuration name; always review staged files before committing.
 
 ---
 
