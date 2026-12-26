@@ -71,6 +71,8 @@ Example checks:
 - paper trading vs live mode;
 - minimum signal confidence.
 
+The current [`RiskManager`](../src/risk_manager.py) checks accumulated in-memory P&L against the configured daily limit but does not implement a calendar-day reset. The paper runner never registers an open position before its simulated close, so its normal loop does not exercise concurrent-position capacity. The example `take_profit_pct` and `stop_loss_pct` settings are not consumed by that runner's fixed exit calculation. Treat day rollover, concurrent positions and actual stop/target handling as pending implementation and testing, not as verified protections.
+
 ---
 
 ### Order Executor
