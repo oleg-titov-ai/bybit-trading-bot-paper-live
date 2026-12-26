@@ -43,9 +43,9 @@ Typical data:
 
 ### Strategy Logic
 
-Generates potential trade signals from market data.
+The checked-in [`strategy.py`](../src/strategy.py) generates a deterministic placeholder signal: it returns no signal for non-positive prices; otherwise, an even integer part of the price produces `Buy` and an odd integer part produces `Sell`, with fixed confidence `0.75`. This rule demonstrates the interface and is not market analysis or a validated trading strategy.
 
-The strategy layer should not place orders directly. It only returns a structured signal such as:
+The strategy layer does not place orders directly. It returns a structured signal such as:
 
 ```json
 {
