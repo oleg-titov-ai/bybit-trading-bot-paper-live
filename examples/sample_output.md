@@ -3,8 +3,9 @@
 Illustrative offline paper-mode output based on the checked-in [`multi_paper_bot_ws.py`](../src/multi_paper_bot_ws.py) and example symbol configuration. To reproduce locally from the repository root without appending to the tracked demo CSV, use a temporary directory:
 
 ```bash
-demo_dir=$(mktemp -d)
-TRADE_LOG_PATH="$demo_dir/paper.csv" SYMBOL_CONFIG_PATH=config/symbol_config.example.json python3 src/multi_paper_bot_ws.py
+demo_dir=$(mktemp -d) &&
+TRADING_MODE=paper BYBIT_TESTNET=true TRADE_LOG_PATH="$demo_dir/paper.csv" SYMBOL_CONFIG_PATH=config/symbol_config.example.json \
+  python3 src/multi_paper_bot_ws.py
 ```
 
 Selected expected lines (the actual run also prints a trade dictionary after each accepted signal; the temporary path and timestamps vary):
@@ -17,7 +18,7 @@ Selected expected lines (the actual run also prints a trade dictionary after eac
 [INFO] ETHUSDT signal=Buy confidence=0.75 risk=Risk check passed
 ```
 
-The example configuration enables BTCUSDT and ETHUSDT, and disables SOLUSDT. The runner uses synthetic prices and does not connect to a WebSocket or Bybit account. Inspect the temporary CSV before removing it locally.
+The example configuration enables BTCUSDT and ETHUSDT, and disables SOLUSDT. The runner uses synthetic prices and does not connect to a WebSocket or Bybit account. In a fresh temporary CSV, expect a header followed by two rows (BTCUSDT then ETHUSDT), both with `side=Buy`, `mode=paper`, `order_size_usdt=10` and `reason=demo_signal`. Each modeled `pnl_usdt` is 0.01 because the code assumes a favorable 0.1% price move; timestamps vary in UTC. These are source-derived checks, not observed returns. Inspect the temporary CSV before removing it locally.
 
 No real balances, real API keys, real order IDs, or real account IDs are shown here.
 
