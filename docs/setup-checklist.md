@@ -6,9 +6,8 @@ Use this checklist alongside the [README](../README.md). The checked-in demo use
 
 ## 1. Local Environment
 
-- [ ] Create a local `.env` from `.env.example` if one does not already exist; do not overwrite an existing local configuration.
-- [ ] Keep `.env` outside GitHub.
-- [ ] For the initial paper test, confirm `TRADING_MODE=paper` in the effective configuration and use `BYBIT_TESTNET=true` during testing. These are the example-file defaults, not proof that the running process selected them.
+- [ ] Use `.env.example` as a reference and keep local `.env` files outside Git. The current loader reads process environment variables and does not automatically load `.env`.
+- [ ] For the initial paper test, set `TRADING_MODE=paper` and `BYBIT_TESTNET=true` as process environment values. The demo does not contact the exchange, so these settings do not establish testnet connectivity.
 - [ ] Confirm the host clock is synchronized before connecting to the exchange.
 - [ ] Verify exchange timestamp errors are handled without retrying orders blindly.
 - [ ] Print and review the selected trading mode and environment at startup without exposing credentials.
@@ -52,11 +51,18 @@ Use this checklist alongside the [README](../README.md). The checked-in demo use
 
 Current offline demo checks (no exchange credentials required):
 
-- [ ] Run paper bot with synthetic prices.
+From the repository root, use a fresh output directory so the paper runner does not append to the tracked example log:
+
+```bash
+paper_dir=$(mktemp -d) &&
+TRADING_MODE=paper BYBIT_TESTNET=true SYMBOL_CONFIG_PATH=config/symbol_config.example.json TRADE_LOG_PATH="$paper_dir/trades.csv" \
+  python3 src/multi_paper_bot_ws.py
+```
+
 - [ ] Confirm signal generation.
 - [ ] Confirm risk checks.
-- [ ] Confirm demo trade logging.
-- [ ] Review `data/paper_trades_demo.csv`.
+- [ ] Review the generated `trades.csv` in the temporary directory; it should have a header and `paper` mode on every trade row. The runner appends to existing logs, so start each independent smoke check with a fresh file.
+- [ ] Confirm `data/paper_trades_demo.csv` remains unchanged.
 
 Future integration checks (leave untested until implemented):
 
