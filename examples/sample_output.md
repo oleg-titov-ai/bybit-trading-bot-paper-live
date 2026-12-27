@@ -20,6 +20,8 @@ Selected expected lines (the actual run also prints a trade dictionary after eac
 
 The example configuration enables BTCUSDT and ETHUSDT, and disables SOLUSDT. The runner uses synthetic prices and does not connect to a WebSocket or Bybit account. In a fresh temporary CSV, expect a header followed by two rows (BTCUSDT then ETHUSDT), both with `side=Buy`, `mode=paper`, `order_size_usdt=10` and `reason=demo_signal`. Each modeled `pnl_usdt` is 0.01 because the code assumes a favorable 0.1% price move; timestamps vary in UTC. These are source-derived checks, not observed returns. Inspect the temporary CSV before removing it locally.
 
+Use a new temporary directory for each independent run: the runner appends to an existing CSV and writes the header only when the file does not exist. Reusing the same path accumulates modeled trades across runs, so the two-row expectation applies only to a newly created log; do not pre-create an empty CSV. The model also excludes trading fees, funding and slippage.
+
 No real balances, real API keys, real order IDs, or real account IDs are shown here.
 
 This is a source-derived example, not a recorded execution or trading-performance result.
