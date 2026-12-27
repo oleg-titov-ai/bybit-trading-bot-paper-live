@@ -16,6 +16,8 @@ Use this checklist alongside the [README](../README.md). The checked-in demo use
 
 ## 2. Bybit API
 
+Future exchange integration only; skip this section for the current offline paper example.
+
 - [ ] Create API credentials locally.
 - [ ] Use least-privilege permissions.
 - [ ] Avoid withdrawal permissions.
@@ -35,7 +37,7 @@ Use this checklist alongside the [README](../README.md). The checked-in demo use
 - [ ] Set position size.
 - [ ] Set risk limits.
 - [ ] Disable symbols that are not being tested.
-- [ ] Validate the JSON configuration before starting the bot.
+- [ ] Validate JSON syntax for the checked-in example with `python3 -m json.tool config/symbol_config.example.json >/dev/null`. The current [`load_json_config`](../src/config_loader.py) checks file existence and the presence of a `symbols` list; it does not validate every symbol field or numerical risk bound. Review the effective values separately and treat complete schema validation as future work.
 - [ ] Record a non-sensitive startup snapshot of enabled symbols and risk limits for troubleshooting.
 - [ ] Confirm every configured symbol is currently tradable on the selected Bybit environment.
 - [ ] Verify configured leverage matches the intended test setting before enabling order submission.
