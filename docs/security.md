@@ -50,7 +50,7 @@ Safe to publish:
 - screenshots of synthetic demo output after checking all visible account identifiers;
 - testnet screenshots only after separately reviewing account labels, identifiers, private session details, and balances.
 
-The paper runner appends to `data/paper_trades_demo.csv` by default. For local checks, select a fresh `TRADE_LOG_PATH` outside the repository as shown in the [sample output](../examples/sample_output.md). The ignore rules cover specific private filenames, not every possible CSV or configuration name; always review staged files before committing.
+The paper runner appends to `data/paper_trades_demo.csv` by default. For local checks, select a fresh `TRADE_LOG_PATH` outside the repository as shown in the [sample output](../examples/sample_output.md). The ignore rules cover specific private filenames, not every possible CSV or configuration name. In particular, `data/paper_trades_demo.csv` is already tracked; ignoring a path later would not prevent its staged changes. Before committing, inspect `git diff --cached --name-only` and check `git status --short` for unintended demo-log changes. Keep raw diagnostic captures in local ignored paths such as `exchange-response-captures/` and never publish them without independent sanitization.
 
 ---
 
