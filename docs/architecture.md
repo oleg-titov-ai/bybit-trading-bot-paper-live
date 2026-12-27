@@ -73,6 +73,8 @@ Example checks:
 
 The current [`RiskManager`](../src/risk_manager.py) checks accumulated in-memory P&L against the configured daily limit but does not implement a calendar-day reset. The paper runner never registers an open position before its simulated close, so its normal loop does not exercise concurrent-position capacity. The example `take_profit_pct` and `stop_loss_pct` settings are not consumed by that runner's fixed exit calculation. Treat day rollover, concurrent positions and actual stop/target handling as pending implementation and testing, not as verified protections.
 
+Confidence equal to the configured minimum and order size equal to the configured maximum pass their respective checks; other checks may still block the signal. Accumulated P&L at or below the negative daily limit blocks a new signal. These are comparisons against the supplied values and current in-memory state, not a projected-loss check. Validate finite, positive sizing and allowed signal fields before execution in a future connected implementation; use synthetic boundary cases independently of the profitable demo loop.
+
 ---
 
 ### Order Executor
