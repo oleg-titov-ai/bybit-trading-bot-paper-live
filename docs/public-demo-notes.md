@@ -8,7 +8,7 @@ Use this note when preparing a public demo of the repository.
 - Explain the risk notes clearly.
 - Keep setup steps easy to repeat.
 - Use demo values only.
-- Keep live mode separate from the main demo.
+- Keep live mode separate from the main demo. The [live entry point](../src/multi_live_bot_ws.py) checks local flags and whether credential strings are present, then prints a warning; it does not authenticate to Bybit or submit orders. A confirmation message is not evidence of live connectivity or exchange-side protections. Do not enable live flags or supply real credentials for a portfolio walkthrough.
 
 ## Before Sharing
 
