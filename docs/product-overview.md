@@ -66,6 +66,8 @@ Recommended controls include:
 - paper mode as the default;
 - explicit live-mode confirmation.
 
+The [paper runner](../src/multi_paper_bot_ws.py) closes each allowed synthetic trade immediately and never calls `register_open_position`. It also creates a fresh risk manager on each run. Its successful output is therefore not a test of concurrent position tracking or cumulative losses across restarts; those require separate synthetic risk-manager tests.
+
 ## Portfolio Value
 
 The repository demonstrates:
