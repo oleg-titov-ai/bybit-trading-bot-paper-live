@@ -32,7 +32,7 @@ Future exchange integration only; skip this section for the current offline pape
 
 ## 3. Symbol Configuration
 
-- [ ] Copy `config/symbol_config.example.json`.
+- [ ] Use `config/symbol_config.example.json` from the repository root for the offline example. The loader resolves an explicit path first, then `SYMBOL_CONFIG_PATH`, then the default relative path. For a separate local experiment, keep a custom configuration outside version control and point to it explicitly.
 - [ ] Choose symbols.
 - [ ] Set position size.
 - [ ] Set risk limits.
