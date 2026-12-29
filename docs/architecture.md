@@ -52,6 +52,7 @@ The strategy layer does not place orders directly. It returns a structured signa
   "symbol": "BTCUSDT",
   "side": "Buy",
   "confidence": 0.75,
+  "order_size_usdt": 10.0,
   "reason": "demo_signal"
 }
 ```
