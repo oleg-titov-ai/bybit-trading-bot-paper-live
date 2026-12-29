@@ -36,10 +36,10 @@ Registro CSV
 - no se necesitan claves API para la simulación sin conexión;
 - límites de posición;
 - control de pérdidas;
-- lista permitida de símbolos;
+- activación por símbolo según la configuración local (sin validación de símbolos en el mercado real);
 - las verificaciones de seguridad de una futura ejecución real aún están pendientes.
 
-Consulta el [ejemplo de salida](../examples/sample_output.md). La simulación utiliza una variación favorable fija del 0,1 % y no incluye comisiones, financiación ni deslizamiento; su resultado no demuestra rentabilidad. La [estrategia de demostración](../src/strategy.py) determina el sentido de la operación según la paridad de la parte entera del precio y devuelve una confianza fija de 0,75; ese valor no es una probabilidad medida. El gestor de riesgo guarda el estado en memoria y no implementa el reinicio por día ni la restauración desde el CSV. Consulta las [notas de arquitectura](architecture.md) para distinguir los controles de ejemplo de las protecciones aún pendientes.
+Consulta el [ejemplo de salida](../examples/sample_output.md). Para los símbolos ausentes del diccionario de precios, el programa utiliza un precio sintético de `1.0`, no una cotización real. La simulación utiliza una variación favorable fija del 0,1 % y no incluye comisiones, financiación ni deslizamiento; su resultado no demuestra rentabilidad. La [estrategia de demostración](../src/strategy.py) determina el sentido de la operación según la paridad de la parte entera del precio y devuelve una confianza fija de 0,75; ese valor no es una probabilidad medida. El gestor de riesgo guarda el estado en memoria y no implementa el reinicio por día ni la restauración desde el CSV. Consulta las [notas de arquitectura](architecture.md) para distinguir los controles de ejemplo de las protecciones aún pendientes.
 
 ## Aviso
 
