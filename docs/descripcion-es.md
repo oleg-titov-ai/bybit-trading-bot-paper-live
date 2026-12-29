@@ -39,7 +39,7 @@ Registro CSV
 - lista permitida de símbolos;
 - las verificaciones de seguridad de una futura ejecución real aún están pendientes.
 
-Consulta el [ejemplo de salida](../examples/sample_output.md). La simulación utiliza una variación favorable fija del 0,1 % y no incluye comisiones, financiación ni deslizamiento; su resultado no demuestra rentabilidad. El gestor de riesgo guarda el estado en memoria y no implementa el reinicio por día ni la restauración desde el CSV. Consulta las [notas de arquitectura](architecture.md) para distinguir los controles de ejemplo de las protecciones aún pendientes.
+Consulta el [ejemplo de salida](../examples/sample_output.md). La simulación utiliza una variación favorable fija del 0,1 % y no incluye comisiones, financiación ni deslizamiento; su resultado no demuestra rentabilidad. La [estrategia de demostración](../src/strategy.py) determina el sentido de la operación según la paridad de la parte entera del precio y devuelve una confianza fija de 0,75; ese valor no es una probabilidad medida. El gestor de riesgo guarda el estado en memoria y no implementa el reinicio por día ni la restauración desde el CSV. Consulta las [notas de arquitectura](architecture.md) para distinguir los controles de ejemplo de las protecciones aún pendientes.
 
 ## Aviso
 
