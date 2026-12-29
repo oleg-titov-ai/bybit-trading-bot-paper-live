@@ -21,6 +21,8 @@ Before opening an issue:
 - Python version;
 - whether the problem happens in paper mode or live mode.
 
+For paper-mode reproduction, point the trade log at a fresh local demo path. The [paper runner](src/multi_paper_bot_ws.py) appends rows to an existing CSV, so old rows can be mistaken for results from the current run. Report only the sanitized new-row count and relevant synthetic outcome.
+
 ## What Not to Include
 
 Do not include API keys, API secrets, real account IDs, balances, wallet data, screenshots with private trading information, or `.env` files.
