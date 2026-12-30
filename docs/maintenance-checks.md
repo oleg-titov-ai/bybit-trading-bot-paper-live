@@ -1,6 +1,6 @@
 # Maintenance Checks
 
-Before testing:
+The current [paper demo](product-overview.md#1-paper-trading) runs against fixed synthetic prices and has no exchange connection. Validate its local configuration and output first; reconnects, authenticated requests, persistence and exchange-order cleanup below are future integration checks, not actions required by the offline runner. Do not connect a real account to satisfy this list.
 
 - Confirm all configured services use the intended test environment.
 - Review enabled symbols and documented safety limits.
