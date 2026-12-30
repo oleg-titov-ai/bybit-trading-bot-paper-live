@@ -9,7 +9,7 @@ This file keeps lightweight maintenance rules for the trading bot repository.
 - Keep `.env.example` free from real credentials.
 - Update the risk disclaimer when behavior changes.
 - Check logs and screenshots before publishing them.
-- Confirm paper-mode validation rejects out-of-range synthetic order sizes before any live-readiness state can be created.
+- Check the current [risk manager](../src/risk_manager.py) against a synthetic order size above the configured maximum. The upper-bound comparison does not establish that zero, negative or non-finite sizes are rejected; treat complete size validation as a pending check before implementing connected execution.
 
 ## Safe Data Rules
 
@@ -17,4 +17,4 @@ Use placeholders for API keys, secrets, account IDs, balances, order IDs, wallet
 
 ## Release Hygiene
 
-Before publishing a new update, check README accuracy, security notes, setup steps, paper-mode behavior, and changelog entries.
+Before publishing a new update, check README accuracy, security notes, setup steps, paper-mode behavior, and any release notes (no standalone changelog is currently tracked).
