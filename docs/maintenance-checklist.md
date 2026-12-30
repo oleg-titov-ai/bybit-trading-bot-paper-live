@@ -4,7 +4,7 @@ Before any live-mode session, verify paper mode is the default, symbol configura
 
 After a controlled shutdown, confirm open-position state and the last processed timestamp are persisted before restarting.
 
-Run a paper-mode smoke test after dependency updates and confirm order sizing, precision, and rate-limit handling remain unchanged.
+Run the [offline paper smoke test](../examples/sample_output.md) after dependency updates using a fresh temporary CSV path. Compare the expected synthetic symbols, order sizes and output columns; exchange quantity precision and rate-limit handling are separate future integration checks because the current runner does not submit network requests.
 
 Verify startup fails closed when required live-trading credentials are missing or still set to placeholders.
 
