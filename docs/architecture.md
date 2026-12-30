@@ -84,7 +84,7 @@ Executes approved signals.
 
 In the current paper skeleton, each allowed signal is simulated as an immediate entry and exit, with an illustrative 0.1% favorable price move. There is no order book, fee, slippage, or fill model; the CSV P&L is an example of logging, not backtest or trading performance.
 
-A future live executor would require a separately implemented and tested exchange adapter. The current live skeleton does not submit orders.
+A future live executor would require a separately implemented and tested exchange adapter. The current live skeleton does not submit orders. It loads the JSON configuration before checking the live-mode flags and the presence of credential variables. Passing those checks does not authenticate to Bybit, validate API permissions, or confirm the selected exchange environment; the `BYBIT_TESTNET` setting is not part of the confirmation gate.
 
 ---
 
