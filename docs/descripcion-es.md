@@ -14,7 +14,7 @@ El objetivo principal no es prometer beneficios, sino demostrar una arquitectura
 - registro de operaciones en CSV y salida de terminal;
 - comprobación de configuración del modo live, sin envío de órdenes.
 
-El consumo de WebSocket y las alertas externas son integraciones previstas.
+El consumo de WebSocket y las alertas externas son integraciones previstas. El [punto de entrada live](../src/multi_live_bot_ws.py) solo comprueba la configuración, las confirmaciones locales y la presencia de variables de credenciales; no autentica contra Bybit ni verifica permisos o conectividad con testnet. La simulación offline no necesita superar esa comprobación.
 
 ## Flujo
 
