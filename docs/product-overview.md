@@ -77,8 +77,8 @@ The repository demonstrates:
 - configuration-driven automation;
 - separation of strategy and execution;
 - risk-aware system design;
-- logging and monitoring;
-- secure handling of API credentials.
+- local CSV logging and terminal diagnostics (continuous monitoring and alerting remain planned);
+- separation of local credential configuration from the checked-in demo (the live guard is not an exchange authentication test).
 
 ## Next Development Steps
 
