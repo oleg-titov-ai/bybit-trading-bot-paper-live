@@ -6,7 +6,7 @@ After a controlled shutdown, confirm open-position state and the last processed 
 
 Run the [offline paper smoke test](../examples/sample_output.md) after dependency updates using a fresh temporary CSV path. Compare the expected synthetic symbols, order sizes and output columns; exchange quantity precision and rate-limit handling are separate future integration checks because the current runner does not submit network requests.
 
-Verify startup fails closed when required live-trading credentials are missing or still set to placeholders.
+The [current live guard](../src/multi_live_bot_ws.py) rejects missing or empty credential variables but does not recognize non-empty placeholder values or authenticate them. Rejecting placeholders and invalid credentials remains a future integration requirement; do not treat a successful local guard check as exchange readiness.
 
 Confirm the host clock is synchronized before testing timestamp-sensitive exchange requests.
 
