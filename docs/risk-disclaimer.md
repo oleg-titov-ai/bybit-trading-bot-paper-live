@@ -41,7 +41,7 @@ A trading bot can:
 
 ## Recommended Safety Rules
 
-The checked-in [paper example](../examples/sample_output.md) uses synthetic prices and a fixed favorable exit-price calculation; the CSV omits exchange fills, fees, slippage, and liquidation. The live entry point is only a configuration guard. The following items are future safety acceptance criteria for an actual exchange adapter, not proof that the current demo supports or is ready for live trading.
+The checked-in [paper example](../examples/sample_output.md) uses synthetic prices and a fixed favorable exit-price calculation; the CSV omits exchange fills, fees, slippage, and liquidation. The live entry point is only a configuration guard. The [risk manager](../src/risk_manager.py) checks the accumulated in-memory P&L before accepting a new signal; it does not persist that state across restarts, implement a daily reset, or calculate the prospective loss of an order. The following items are future safety acceptance criteria for an actual exchange adapter, not proof that the current demo supports or is ready for live trading.
 
 Start with:
 
