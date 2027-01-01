@@ -54,6 +54,12 @@ The paper runner appends to `data/paper_trades_demo.csv` by default. For local c
 
 ---
 
+## Live Entry Point Boundaries
+
+The checked-in [live entry point](../src/multi_live_bot_ws.py) checks the selected mode, both confirmation flags and the presence of credential variables. It does not authenticate with the exchange, verify credential permissions, or contain order submission code. Keep local maintenance checks offline, with live confirmation disabled and no real credentials; passing a configuration check is not evidence that an exchange connection is ready.
+
+---
+
 ## 🧪 Before Making Repository Public
 
 Search for:
