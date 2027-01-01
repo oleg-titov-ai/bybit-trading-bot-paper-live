@@ -78,7 +78,7 @@ Future integration checks (leave untested until implemented):
 - [ ] Verify stale market data cannot trigger a new paper or live order.
 - [ ] Verify paper mode never calls an authenticated order-submission endpoint.
 - [ ] Confirm repeated processing of the same signal cannot create duplicate client order IDs.
-- [ ] Confirm logged order timestamps are monotonic and use one documented timezone.
+- [ ] Confirm order timestamps use one documented timezone and define how delayed or out-of-order events are recorded. The current offline CSV uses UTC timestamps rounded to seconds, which may repeat; do not use timestamps alone as unique order or event identities in a future integration.
 - [ ] Confirm a clean paper run exits with no unresolved local orders.
 - [ ] Verify out-of-order WebSocket updates are ignored or reconciled before strategy evaluation.
 
