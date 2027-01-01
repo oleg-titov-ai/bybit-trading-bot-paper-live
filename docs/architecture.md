@@ -28,7 +28,7 @@ Trade Logger
 
 ### Market Data Handler
 
-In a future exchange-connected implementation, this component would receive live market updates from Bybit WebSocket streams. The paper skeleton uses a fixed price dictionary and falls back to `1.0` for an unknown symbol. Treat that fallback as demo data, not a valid quote; a connected implementation must reject missing or stale market data before generating an order.
+In a future exchange-connected implementation, this component would receive live market updates from Bybit WebSocket streams. The paper skeleton uses a fixed price dictionary and falls back to `1.0` for an unknown symbol. Its entry point explicitly passes `trading_mode="paper"` to the risk check, disables live trading in the risk manager, and writes `paper` in each trade row; it does not switch to the live entry point based on an environment mode setting. Treat that fallback as demo data, not a valid quote; a connected implementation must reject missing or stale market data before generating an order.
 
 Typical data:
 
