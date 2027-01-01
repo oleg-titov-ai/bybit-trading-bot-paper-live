@@ -1,12 +1,18 @@
 # Maintenance checklist
 
-Before any live-mode session, verify paper mode is the default, symbol configuration is intentional, and published logs contain no account identifiers.
+## Current offline demo checks
 
-After a controlled shutdown, confirm open-position state and the last processed timestamp are persisted before restarting.
+Verify paper mode is the default, symbol configuration is intentional, and published logs contain no account identifiers.
 
 Run the [offline paper smoke test](../examples/sample_output.md) after dependency updates using a fresh temporary CSV path. Compare the expected synthetic symbols, order sizes and output columns; exchange quantity precision and rate-limit handling are separate future integration checks because the current runner does not submit network requests.
 
 The [current live guard](../src/multi_live_bot_ws.py) rejects missing or empty credential variables but does not recognize non-empty placeholder values or authenticate them. Rejecting placeholders and invalid credentials remains a future integration requirement; do not treat a successful local guard check as exchange readiness.
+
+## Future exchange integration checks
+
+These are pending implementation and acceptance criteria; the current live entry point does not submit orders and the paper runner does not restore risk state.
+
+After a controlled shutdown, confirm open-position state and the last processed timestamp are persisted before restarting.
 
 Confirm the host clock is synchronized before testing timestamp-sensitive exchange requests.
 
