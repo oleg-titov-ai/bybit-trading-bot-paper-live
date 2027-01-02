@@ -90,6 +90,6 @@ A future live executor would require a separately implemented and tested exchang
 
 ### Trade Logger
 
-Saves trade events to CSV or another local storage format.
+The paper runner appends accepted synthetic trade records to CSV and prints status and trade dictionaries to the console. Although [`get_env_config`](../src/config_loader.py) reads `LOG_LEVEL` into its `log_level` setting, the current paper and live entry points use direct print calls and do not apply that level. Treat configurable log filtering and structured redaction as future integration work; keep maintenance output local.
 
 Public demo logs must contain fake or paper trading data only.
