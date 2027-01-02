@@ -96,18 +96,15 @@ The current live entry point validates configuration only; it cannot perform any
 - [ ] Verify exit orders are reduce-only and cannot accidentally increase an open position.
 - [ ] Confirm an order is treated as accepted only after an exchange acknowledgement is received.
 - [ ] Confirm rejected orders are logged clearly and never recorded as open positions.
-- [ ] Confirm local open-order state matches the exchange after reconnecting.
+- [ ] Before resuming order submission after a restart or reconnect, reconcile both open orders and positions with exchange state; reject local state older than the last successful reconciliation.
 - [ ] Confirm terminal order states are not overwritten by delayed WebSocket updates.
-- [ ] Reconcile local position state with the exchange before resuming order submission after any restart.
 - [ ] Verify partial fills update local quantity and remaining-order state before another order is submitted.
 - [ ] Confirm the exchange system status is healthy before switching from paper to live mode.
 - [ ] Validate client order IDs against the exchange length and character rules before submission.
 - [ ] After an order-request timeout, query exchange state before deciding whether to retry.
 - [ ] Confirm all testnet orders are cancelled or closed before ending the test session.
-- [ ] Reject local position data older than the latest successful exchange reconciliation.
 - [ ] Confirm the latest executable price is within the documented freshness window before order submission.
 - [ ] Refresh account balance immediately before calculating a live order size so stale balance data cannot exceed risk limits.
-- [ ] Reconcile open orders as well as positions before resuming live order submission after a restart.
 - [ ] Confirm API rate-limit responses pause order submission rather than triggering immediate retries.
 - [ ] Confirm every locally generated live order has a matching exchange-side status before the session is considered clean.
 - [ ] Confirm each live-order audit entry records symbol, side, quantity, status, and timestamp without API credentials.
